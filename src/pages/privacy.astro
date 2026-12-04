@@ -1,0 +1,131 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { profile } from "../data/profile";
+
+const emailAddress = `${profile.emailUser}@${profile.emailDomain}`;
+const updated = "2026-12-04";
+---
+
+<BaseLayout
+  title="Privacy Policy — bevz.dev"
+  description="Privacy policy for bevz.dev and the personal Google API applications operated by Aleksey Bevz."
+>
+  <Header />
+  <main class="shell section page-top">
+    <SectionHeading
+      level={1}
+      title="Privacy Policy"
+      intro={`Last updated: ${updated}`}
+    />
+
+    <section class="cv-grid">
+      <article class="note-card">
+        <h3>Scope</h3>
+        <p>
+          This policy covers the website bevz.dev and two personal applications
+          that use Google APIs, both operated by {profile.name} (Poland):
+        </p>
+        <ul>
+          <li>
+            <strong>MyRclone</strong> — a command-line client that the owner runs
+            on his own computer to work with his own Gmail, Google Drive,
+            Calendar, Docs, Sheets, Slides, Tasks and Apps Script data.
+          </li>
+          <li>
+            <strong>WocRun bot</strong> — a Google Apps Script bound to the
+            owner's own Google Sheet; it writes game status reports into that
+            sheet and calls an external game API.
+          </li>
+        </ul>
+        <p>
+          Both applications are for the owner's personal use only. They are not
+          offered to the public, and no other person's account is used with them.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <h3>Data the applications access</h3>
+        <p>
+          With the owner's consent through Google's OAuth screen, the
+          applications access only the owner's own Google account data in the
+          scopes he granted: e-mail messages and labels, files, calendar
+          events, documents, spreadsheets, presentations, tasks and Apps Script
+          executions. WocRun bot accesses only the spreadsheet it is bound to.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <h3>How the data is used</h3>
+        <p>
+          The data is used only to perform the owner's own automation tasks,
+          for example reading job-alert e-mails, organising files and writing
+          reports into a spreadsheet. It is processed on the owner's computer
+          or inside his Google account.
+        </p>
+        <p>
+          The data is not sold, not used for advertising, not used to train
+          machine-learning models, and not shared with or transferred to any
+          third party.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <h3>Storage and security</h3>
+        <p>
+          MyRclone stores its OAuth tokens only on the owner's computer,
+          encrypted; they are never published or sent to other services.
+          WocRun bot's authorisation is managed by Google Apps Script inside
+          the owner's Google account. Neither application runs a server that
+          stores Google user data.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <h3>Google API Services User Data Policy</h3>
+        <p>
+          The use and transfer of information received from Google APIs to any
+          other application adheres to the
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noreferrer">Google API Services User Data Policy</a
+          >, including the Limited Use requirements.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <h3>Website</h3>
+        <p>
+          bevz.dev is a static site. It sets no cookies and runs no analytics or
+          tracking scripts. A font stylesheet is loaded from the jsDelivr CDN,
+          and the hosting provider (Cloudflare) may keep standard server logs.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <h3>Revoking access and deletion</h3>
+        <p>
+          Access granted to these applications can be revoked at any time at
+          <a
+            href="https://myaccount.google.com/permissions"
+            target="_blank"
+            rel="noreferrer">myaccount.google.com/permissions</a
+          >. Revoking access stops all processing; locally stored tokens are then
+          deleted.
+        </p>
+      </article>
+
+      <article class="note-card">
+        <h3>Contact</h3>
+        <p>
+          Questions about this policy:
+          <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
+        </p>
+      </article>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
