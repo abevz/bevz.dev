@@ -9,7 +9,7 @@ import SkillGroup from "../components/SkillGroup.astro";
 import ContactBlock from "../components/ContactBlock.astro";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
-import { skillGroups } from "../data/skills";
+import { production, lab } from "../data/skills";
 ---
 
 <BaseLayout
@@ -18,12 +18,12 @@ import { skillGroups } from "../data/skills";
 >
   <Header />
   <main>
-    <Hero {...profile} />
+    <Hero />
 
     <section class="shell section" id="projects">
       <SectionHeading
-        title="Selected Portfolio, Lab & Demo Work"
-        intro="Public portfolio, non-commercial lab, demo, and developer-tooling artifacts focused on Kubernetes platform engineering, infrastructure automation, CI/CD, and operational clarity."
+        title="Selected work"
+        intro="Personal labs, demos and developer tools."
       />
       <div class="project-grid">
         {projects.map((project) => (
@@ -33,21 +33,22 @@ import { skillGroups } from "../data/skills";
     </section>
 
     <section class="shell section">
-      <SectionHeading
-        title="Core Strengths"
-      />
+      <SectionHeading title="Production experience" />
       <div class="skill-grid">
-        {skillGroups.map((group) => (
-          <SkillGroup group={group} />
-        ))}
+        {production.map((group) => <SkillGroup group={group} />)}
+      </div>
+    </section>
+
+    <section class="shell section">
+      <SectionHeading title="Lab and test environments" />
+      <div class="skill-grid">
+        {lab.map((group) => <SkillGroup group={group} />)}
       </div>
     </section>
 
     <section class="shell section split-section">
       <div>
-        <SectionHeading
-          title="Current Focus"
-        />
+        <SectionHeading title="Current focus" />
         <ul class="focus-list">
           {profile.currentFocus.map((item) => (
             <li>{item}</li>
@@ -57,13 +58,7 @@ import { skillGroups } from "../data/skills";
       <article class="contact-card contact-cta">
         <h3>Contact</h3>
         <p>{profile.contactText}</p>
-        <ContactBlock
-          emailUser={profile.emailUser}
-          emailDomain={profile.emailDomain}
-          github={profile.github}
-          linkedin={profile.linkedin}
-          location={profile.location}
-        />
+        <ContactBlock {...profile} />
       </article>
     </section>
   </main>

@@ -3,55 +3,54 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import ContactBlock from "../components/ContactBlock.astro";
 import { profile } from "../data/profile";
+import { demoLink } from "../data/projects";
 ---
 
 <BaseLayout
-  title="Senior DevOps / Platform Engineer — Aleksey Bevz"
-  description="Kubernetes-focused Senior DevOps / Platform Engineer with production on-premises platform experience and separate non-commercial lab and portfolio practice."
+  title="Profile — Aleksey Bevz"
+  description="Senior DevOps / Platform Engineer based near Warsaw, Poland. Production Kubernetes experience, lab projects, certifications and contact details."
 >
   <Header />
   <main class="shell section page-top">
-    <SectionHeading
-      level={1}
-      title="Short-form Profile"
-      intro="A concise factual summary of production platform experience, separate lab and portfolio practice, certifications, and current role fit."
-    />
+    <SectionHeading level={1} title="Profile" intro={`${profile.name} · ${profile.title}`} />
 
-    <section class="cv-grid">
-      <article class="note-card">
-        <h3>Role Fit</h3>
+    <div class="profile-grid">
+      <section>
+        <h2>Production experience</h2>
         <p>
-          Senior DevOps / Platform Engineer with more than four years
-          responsible for an on-premises production Kubernetes platform—from
-          the initial hands-on build to later architectural oversight.
+          I was responsible for my company’s on-premises Kubernetes platform
+          in production for over four years. I helped build the cluster and
+          later oversaw its architecture.
         </p>
         <p>
-          Secondary fit for hands-on Lead DevOps / Platform Tech Lead roles.
+          My work covered Linux, Jenkins, GitLab CI, Harbor, PostgreSQL with
+          Patroni, Ceph, Istio, RabbitMQ and Redis.
         </p>
-      </article>
-      <article class="note-card">
-        <h3>Location</h3>
-        <p>{profile.location}</p>
-      </article>
-      <article class="note-card">
-        <h3>Core Strengths</h3>
+      </section>
+      <section class="contact-card">
+        <h2>Contact</h2>
+        <p>{profile.contactText}</p>
+        <p>I’m also open to hands-on DevOps and platform lead roles.</p>
+        <ContactBlock {...profile} />
+      </section>
+      <section>
+        <h2>Lab and personal projects</h2>
         <p>
-          Production core: Kubernetes, Linux, Jenkins/GitLab CI, Harbor,
-          PostgreSQL/Patroni, Ceph, Istio, RabbitMQ, and Redis.
+          In my lab I work with OpenTofu, Terraform, Ansible, Argo CD,
+          Vault, External Secrets Operator, Kyverno, cosign, Prometheus,
+          Grafana and Loki. I also practice AWS architecture in labs.
         </p>
-        <p>
-          Separate non-commercial lab and portfolio practice: AWS,
-          OpenTofu/Terraform, Ansible, GitOps, Argo CD, Vault, External Secrets
-          Operator, Kyverno, cosign, Prometheus, Grafana, and Loki.
-        </p>
-      </article>
-      <article class="note-card">
-        <h3>Certifications</h3>
+        <p>In the dibs demo, a second worker finishes a failed task after an explicit handoff.</p>
+        <a href={demoLink.href}>{demoLink.label}</a>
+      </section>
+      <section>
+        <h2>Certifications</h2>
         <p>{profile.certifications.slice(0, -1).join(" · ")}</p>
         <p>{profile.certifications[profile.certifications.length - 1]}</p>
-      </article>
-    </section>
+      </section>
+    </div>
   </main>
   <Footer />
 </BaseLayout>
