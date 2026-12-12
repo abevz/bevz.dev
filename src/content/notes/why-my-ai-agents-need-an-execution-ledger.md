@@ -15,6 +15,8 @@ updatedAt: "2026-09-24"
 > [github.com/abevz/dibs](https://github.com/abevz/dibs). The text below describes
 > it as it was in July 2026, under its original name.
 
+[Watch the demo](https://github.com/abevz/dibs#readme)
+
 The command that finally pushed me to build a coordinator was this:
 
 ```text

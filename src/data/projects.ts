@@ -13,12 +13,22 @@ export type Project = {
   links: ProjectLink[];
 };
 
+export const demoLink = {
+  label: "Watch the demo",
+  href: "https://github.com/abevz/dibs#readme",
+};
+
+export const storyLink = {
+  label: "Read the story",
+  href: "/notes/why-my-ai-agents-need-an-execution-ledger/",
+};
+
 export const projects: Project[] = [
   {
     title: "Platform-IaC",
-    label: "Public Lab / Infrastructure Automation",
+    label: "Lab / Infrastructure",
     description:
-      "Public lab project covering Proxmox, Kubernetes, OpenTofu, Ansible, SOPS, platform services, security tooling, observability, documentation, and runbooks.",
+      "I use OpenTofu and Ansible to provision a Kubernetes lab on Proxmox and SOPS to manage secrets.",
     focus: [
       "OpenTofu",
       "Ansible",
@@ -28,16 +38,15 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "GitHub", href: "https://github.com/abevz/platform-iac" },
-      { label: "More context", href: "/projects#platform-iac" },
     ],
   },
   {
     title: "Platform-IaC-GitOps",
-    label: "Public Lab / GitOps Portfolio",
+    label: "Lab / GitOps",
     description:
-      "Public GitOps portfolio using Argo CD app-of-apps, External Secrets Operator, Vault, and Kyverno policy controls.",
+      "Argo CD deploys the lab apps, External Secrets pulls secrets from Vault, and Kyverno enforces policy.",
     focus: [
-      "ArgoCD",
+      "Argo CD",
       "External Secrets",
       "Vault",
       "Kyverno",
@@ -46,30 +55,25 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "GitHub", href: "https://github.com/abevz/platform-iac-gitops" },
-      { label: "More context", href: "/projects#platform-iac-gitops" },
     ],
   },
   {
     title: "democicd",
-    label: "Public Demo / Software Supply Chain",
+    label: "Demo / Software supply chain",
     description:
-      "Public software-supply-chain demonstration using GitLab CI, Trivy, cosign, digest-based deployment, and admission-policy enforcement.",
-    focus: ["Go", "Kaniko", "Trivy", "cosign", "ArgoCD", "Kyverno"],
+      "This demo covers image scanning and signing in GitLab CI, deployment by digest and admission checks in Kubernetes.",
+    focus: ["Go", "Kaniko", "Trivy", "cosign", "Argo CD", "Kyverno"],
     links: [
       { label: "GitHub", href: "https://github.com/abevz/democicd" },
-      { label: "More context", href: "/projects#democicd" },
     ],
   },
   {
-    title: "dibs (formerly af-coordinator)",
+    title: "dibs",
     anchor: "af-coordinator",
-    label: "GitHub Project / Developer Tooling",
+    label: "Tool / Task coordination",
     description:
-      "Local-first coordination daemon for AI agents working across many projects, repos, and worktrees. Single write authority over SQLite, HTTP+JSON over a Unix socket, and a lease-based claim protocol so concurrent agents don't collide.",
+      "A local task queue for coding agents. Two scripts compete for one task. Only one wins. Later, an explicit handoff lets the other worker finish a failed task.",
     focus: ["Go", "SQLite", "Unix socket", "HTTP/JSON", "AI agents"],
-    links: [
-      { label: "GitHub", href: "https://github.com/abevz/dibs" },
-      { label: "More context", href: "/projects#af-coordinator" },
-    ],
+    links: [demoLink, storyLink],
   },
 ];

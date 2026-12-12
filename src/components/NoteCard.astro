@@ -9,20 +9,12 @@ const { note } = Astro.props;
 ---
 
 <article class="note-card note-entry">
-  <h3>
-    {note.status === "published" ? (
-      <a href={`/notes/${note.slug}`}>{note.title}</a>
-    ) : note.title}
-  </h3>
+  <time datetime={note.publishedAt}>{note.publishedAt}</time>
+  <h2><a href={`/notes/${note.slug}`}>{note.title}</a></h2>
   <p>{note.description}</p>
-  <div class="note-footer">
-    <ul class="chip-list" aria-label={`${note.title} tags`}>
-      {note.tags.map((tag) => (
-        <li>{tag}</li>
-      ))}
-    </ul>
-    <span class="note-status">
-      {note.status === "published" ? "Published" : "Planned"}
-    </span>
-  </div>
+  <ul class="chip-list" aria-label={`${note.title} tags`}>
+    {note.tags.map((tag) => (
+      <li>{tag}</li>
+    ))}
+  </ul>
 </article>

@@ -1,36 +1,8 @@
 ---
 import TerminalCard from "./TerminalCard.astro";
+import { profile } from "../data/profile";
 
-interface Props {
-  name: string;
-  title: string;
-  tagline: string;
-  summary: string;
-  emailUser: string;
-  emailDomain: string;
-  github: string;
-  linkedin: string;
-  cvHref: string;
-  terminal: {
-    blocks: {
-      command: string;
-      lines: string[];
-    }[];
-  };
-}
-
-const {
-  name,
-  title,
-  tagline,
-  summary,
-  emailUser,
-  emailDomain,
-  github,
-  linkedin,
-  cvHref,
-  terminal,
-} = Astro.props;
+const { name, title, summary, emailUser, emailDomain, github, linkedin } = profile;
 const emailAddress = `${emailUser}@${emailDomain}`;
 ---
 
@@ -38,23 +10,16 @@ const emailAddress = `${emailUser}@${emailDomain}`;
   <div class="hero-copy">
     <h1>{name}</h1>
     <p class="hero-title">{title}</p>
-    <p class="hero-tagline">{tagline}</p>
-    <div class="hero-summary">
-      {summary.split("\n\n").map((paragraph) => (
-        <p>{paragraph}</p>
-      ))}
-    </div>
+    <p class="hero-summary">{summary}</p>
     <div class="cta-row">
-      <a class="button primary" href="/projects">View Work</a>
-      <a class="button" href={cvHref}>View CV</a>
+      <a class="button primary" href="/projects">View work <span aria-hidden="true">→</span></a>
+      <a class="button" href="/cv">View profile</a>
     </div>
     <p class="subtle-links">
       <a href={github} target="_blank" rel="noreferrer">GitHub</a>
-      <span>·</span>
       <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-      <span>·</span>
       <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
     </p>
   </div>
-  <TerminalCard {...terminal} />
+  <TerminalCard />
 </section>

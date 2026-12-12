@@ -5,24 +5,25 @@ import Footer from "../components/Footer.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import NoteCard from "../components/NoteCard.astro";
 import { notes } from "../data/notes";
+
+const published = notes.filter((note) => note.status === "published");
+const planned = notes.filter((note) => note.status === "planned");
 ---
 
 <BaseLayout
   title="Engineering Notes — Aleksey Bevz"
-  description="Engineering articles and planned notes grounded in production experience or clearly identified non-commercial lab and portfolio practice."
+  description="Engineering notes by Aleksey Bevz on infrastructure and developer tools."
 >
   <Header />
   <main class="shell section page-top">
-    <SectionHeading
-      level={1}
-      title="Engineering Notes"
-      intro="Published articles and planned notes grounded in production experience or explicitly identified non-commercial lab and portfolio practice."
-    />
-    <div class="notes-grid">
-      {notes.map((note) => (
-        <NoteCard note={note} />
-      ))}
-    </div>
+    <SectionHeading level={1} title="Engineering notes" />
+    {published.map((note) => <NoteCard note={note} />)}
+    <section class="planned-notes">
+      <h2>Planned notes</h2>
+      <ul>
+        {planned.map((note) => <li>{note.title}</li>)}
+      </ul>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
