@@ -8,7 +8,6 @@ positioning, practical work evidence, short notes, and direct contact.
 
 ## Phase 0: Repository Baseline
 
-- [x] Preserve the project brief in the repository
 - [x] Add repository instructions and workflow guidance
 - [x] Define starter directory structure
 - [x] Write planning and structure docs
@@ -38,8 +37,9 @@ positioning, practical work evidence, short notes, and direct contact.
 - [x] Tighten wording for recruiter and hiring-manager readability
 - [x] Add favicon and OG image assets
 - [x] Add note-card structure without fake articles
-- [x] Publish the first evidence-based engineering article with a content-driven detail page
-- [ ] Add downloadable CV file if a public PDF is needed
+- [x] Publish the first evidence-based engineering article with a content-driven
+  detail page
+- [x] Redirect the old PDF link to the HTML profile at `/cv`
 
 ## Phase 4: Deployment
 
@@ -47,7 +47,8 @@ positioning, practical work evidence, short notes, and direct contact.
 - [ ] Configure Cloudflare Pages
 - [ ] Configure custom domain `bevz.dev`
 - [ ] Configure `www.bevz.dev` redirect
-- [ ] Decide on analytics approach and add only if needed
+- [x] Document Cloudflare Web Analytics on the
+  [Privacy page](../src/pages/privacy.astro)
 
 ## Non-Goals For V1
 
