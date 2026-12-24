@@ -6,7 +6,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import { profile } from "../data/profile";
 
 const emailAddress = `${profile.emailUser}@${profile.emailDomain}`;
-const updated = "2026-12-04";
+const updated = "2026-12-24";
 ---
 
 <BaseLayout
@@ -99,9 +99,16 @@ const updated = "2026-12-04";
       <article class="note-card">
         <h3>Website</h3>
         <p>
-          bevz.dev is a static site. It sets no cookies and runs no analytics or
-          tracking scripts. A font stylesheet is loaded from the jsDelivr CDN,
-          and the hosting provider (Cloudflare) may keep standard server logs.
+          Cloudflare hosts this static site and may keep standard server logs.
+          Your browser loads the Geist Sans fonts directly from bevz.dev.
+        </p>
+        <p>
+          <a
+            href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/"
+          >Cloudflare Web Analytics</a> counts page views and measures how
+          quickly pages load. A script from static.cloudflareinsights.com
+          sends the page path and performance measurements to Cloudflare.
+          Web Analytics does not use cookies for these measurements.
         </p>
       </article>
 

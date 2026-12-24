@@ -1,63 +1,46 @@
-# bevz.dev
+# [bevz.dev](https://bevz.dev/)
 
-Personal site for `bevz.dev`.
+I’m Aleksey Bevz, a Senior DevOps / Platform Engineer. I helped build an
+on-premises Kubernetes platform and was responsible for it in production for
+over four years. My [profile](https://bevz.dev/cv/) covers that work and
+includes my contact details.
 
-The current version is a static public profile for Aleksey Bevz as a hands-on
-DevOps / Platform Engineer. It is meant to be calm, concise, and publishable:
-clear positioning, selected engineering work, short engineering notes, and a
-direct contact path.
+The [projects](https://bevz.dev/projects/) below come from my personal lab
+and demos. They show how I provision infrastructure and check which container
+images can run in Kubernetes.
 
-## Current State
+## Engineering examples
 
-The site is implemented and buildable.
+- [democicd](https://github.com/abevz/democicd) shows how a GitLab CI pipeline
+  scans and signs an image and how a deployment pins it by digest.
+- [Platform-IaC-GitOps](https://github.com/abevz/platform-iac-gitops) shows how
+  Argo CD deploys lab applications and Kyverno checks images at admission.
+- [Platform-IaC](https://github.com/abevz/platform-iac) shows how I use OpenTofu
+  and Ansible to provision the Kubernetes lab on Proxmox.
 
-What exists now:
+## Run locally
 
-- main landing page at `/`
-- supporting pages for `/projects`, `/notes`, and `/cv`
-- Ayu-inspired visual system with golden dragon brand mark
-- typed data sources for profile, work cards, services, skills, and notes
-- a content-driven engineering article route under `/notes/<slug>`
-- static Astro build ready for GitHub -> Cloudflare Pages deployment
-- repository guidance in [AGENTS.md](./AGENTS.md)
-- planning docs in [docs/PLAN.md](./docs/PLAN.md), [docs/STRUCTURE.md](./docs/STRUCTURE.md), and [docs/NOTES.md](./docs/NOTES.md)
+The site uses Astro, TypeScript and Markdown. With Node.js 22.12 or later
+and npm, run the following commands from the repository root.
 
-## Intended Stack
-
-- Astro
-- TypeScript data modules for concise site content
-- Markdown / MDX for future full engineering notes
-- Cloudflare Pages
-- optional analytics later
-
-## Public Scope
-
-- calm public profile at `bevz.dev`
-- pages for selected engineering work, notes, and short-form CV
-- no fake blog content or inflated consulting copy
-- static deploy from GitHub to Cloudflare Pages
-
-## Repository Layout
-
-```text
-docs/                  Planning and structure docs
-public/                Static assets
-src/components/        Astro UI components
-src/content/notes/     Full note articles in Markdown / MDX
-src/data/              Typed project/content data
-src/layouts/           Shared page layouts
-src/pages/             Route entrypoints
-src/styles/            Global styles and theme tokens
+```bash
+npm install
+npm run dev
 ```
 
-## Local Build
+To build the static site in `dist/` and preview it locally, run the following
+commands after stopping the development server.
 
 ```bash
 ASTRO_TELEMETRY_DISABLED=1 npm run build
+npm run preview
 ```
 
-## Content Notes
+## Site content
 
-- note listing cards come from [src/data/notes.ts](./src/data/notes.ts)
-- full note articles live under `src/content/notes/`
-- the writing contract for future articles is documented in [docs/NOTES.md](./docs/NOTES.md)
+- [Pages](src/pages/) define the routes and [data modules](src/data/) supply
+  the profile, projects and skills.
+- [Engineering notes](https://bevz.dev/notes/) use the
+  [notes index](src/data/notes.ts) and [Markdown articles](src/content/notes/).
+- Cloudflare Pages serves the site. The [privacy policy](https://bevz.dev/privacy/)
+  describes Cloudflare Web Analytics and the fonts served by bevz.dev.
